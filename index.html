@@ -277,7 +277,7 @@
 <div class="barber-modal" id="barberModal" aria-hidden="true">
   <div class="barber-dialog" role="dialog" aria-modal="true" aria-labelledby="barberModalTitle">
     <button class="barber-close" type="button" aria-label="Sluiten">×</button>
-    <div class="barber-title" id="barberModalTitle">Boek bij Stephan</div>
+    <div class="barber-title" id="barberModalTitle">Kies je kapper</div>
     <div class="barber-options">
       <a class="barber-choice" href="https://confidence-hairsalon-1.salonized.com/widget_bookings/new?widget_id=iwCxYJF3q7QsfdWzjE6RbrAT" rel="noopener" target="_blank">
         <img src="barber-stephan.png" alt="Stephan"/>
@@ -306,7 +306,7 @@
     modal.setAttribute('aria-hidden','true');
     document.body.classList.remove('modal-open');
   }
-  bookingLinks.forEach(link => { link.href = 'https://confidence-hairsalon-1.salonized.com/widget_bookings/new?widget_id=iwCxYJF3q7QsfdWzjE6RbrAT'; link.target = '_blank'; link.rel = 'noopener'; });
+  bookingLinks.forEach(link => link.addEventListener('click', openModal));
   closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
