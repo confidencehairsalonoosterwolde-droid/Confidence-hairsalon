@@ -237,7 +237,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
-<header class="topbar"><div class="wrap nav"><a aria-label="Confidence Hairsalon" class="brand" href="#"><img alt="Confidence Hairsalon" src="confidence-image-02.png"/></a><nav class="navlinks"><a href="#diensten">Diensten</a><a href="#werk">Werk</a><a href="mijn-verhaal.html">Mijn verhaal</a><a href="spotlight.html">Spotlight</a><a href="nieuws.html">Nieuws</a><a class="btn book-trigger" href="#">Boek afspraak</a></nav></div></header>
+<header class="topbar"><div class="wrap nav"><a aria-label="Confidence Hairsalon" class="brand" href="#"><img alt="Confidence Hairsalon" src="confidence-image-02.png"/></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigatiemenu"><span aria-hidden="true">☰</span><span class="menu-toggle-label">Menu</span></button><nav class="navlinks" id="primaryNav"><a href="#diensten">Diensten</a><a href="#werk">Werk</a><a href="mijn-verhaal.html">Mijn verhaal</a><a href="spotlight.html">Spotlight</a><a href="nieuws.html">Nieuws</a><a class="btn book-trigger" href="#">Boek afspraak</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap hero-inner"><div class="eyebrow">Herenkapper & barber in Roden · Confidence Hairsalon</div><h1><span class="word w1">Jouw</span> <span class="word w2">stijl.</span><br/><span class="word w3">Jouw</span> <span class="word w4">confidence.</span></h1><p class="hero-sub">Een premium haircut die past bij jouw gezicht, haar en uitstraling — met rust, persoonlijke aandacht en een strakke afwerking.</p><div class="hero-actions"><a class="btn light book-trigger" href="#">Boek je afspraak</a><a class="btn outline" href="#diensten">Bekijk diensten</a></div></div></section>
 
@@ -334,5 +334,5 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape' && popup.classList.contains('is-open')) dismiss();});
 })();
 </script>
-</body>
+<script>document.querySelector('.menu-toggle')?.addEventListener('click',function(){const n=document.getElementById('primaryNav'),o=this.getAttribute('aria-expanded')!=='true';n.classList.toggle('is-open',o);this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Sluit navigatiemenu':'Open navigatiemenu');this.querySelector('.menu-toggle-label').textContent=o?'Sluiten':'Menu';this.querySelector('span').textContent=o?'×':'☰'});document.getElementById('primaryNav')?.addEventListener('click',function(e){if(e.target.closest('a')){this.classList.remove('is-open');const b=document.querySelector('.menu-toggle');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigatiemenu');b.querySelector('.menu-toggle-label').textContent='Menu';b.querySelector('span').textContent='☰'}});</script></body>
 </html>
